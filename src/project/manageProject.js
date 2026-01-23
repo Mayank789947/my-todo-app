@@ -1,18 +1,28 @@
 import { Project } from "./project";
 
 export const projectList = [];
+let activeProjectId = null;
 
 export function createNewProject(title) {
-    projectList.forEach(project => {
-        project.active = false;
-    });
-
     const newProject = new Project(title);
-    console.log(newProject);
+
     projectList.push(newProject);
-    
-    console.log(projectList);
+
+    // Set newly created project as active
+    activeProjectId = newProject.id;
+
     return newProject;
 }
 
 
+export function setActiveProject(projectId) {
+    activeProjectId = projectId;
+}
+
+export function getActiveProject() {
+    return projectList.find(project => project.id === activeProjectId) || null;
+}
+
+export function getActiveProjectId() {
+    return activeProjectId;
+}
