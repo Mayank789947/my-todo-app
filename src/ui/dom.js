@@ -106,6 +106,12 @@ function createProjectCard(project) {
     projectCard.classList.add("project-name-card");
     projectCard.dataset.id = project.id;
 
+    const activeProject = getActiveProject();
+
+    if (activeProject && activeProject.id === project.id) {
+        projectCard.classList.add("active");
+    }
+
     const title = document.createElement("span");
     title.textContent = project.title;
 
@@ -142,12 +148,6 @@ function populateProjectCard() {
     projectList.forEach(project => {
         projectContainer.appendChild(createProjectCard(project));
     });
-}
-
-export function initApp() {
-    if (projectList.length > 0) {
-        setActiveProject(projectList[0].id);
-    }
 }
 
 export function loadContent() {
