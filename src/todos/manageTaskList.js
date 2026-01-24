@@ -1,4 +1,4 @@
-import { getActiveProject } from "../project/manageProject";
+import { getActiveProject, saveState } from "../project/manageProject";
 import { Task } from "./task";
 
 export function addTaskToProject(title, description, dueDate, priority) {
@@ -11,6 +11,8 @@ export function addTaskToProject(title, description, dueDate, priority) {
 
     const newTask = new Task(title, description, dueDate, priority);
     activeProject.todos.push(newTask);
+
+    saveState();
 }
 
 
@@ -24,12 +26,16 @@ export function editTaskOnProject(todoId, updatedData) {
     todo.description = updatedData.description;
     todo.dueDate = updatedData.dueDate;
     todo.priority = updatedData.priority;
-}
 
+    saveState();
+}
 
 export function removeTaskFromProject(taskId) {
     const activeProject = getActiveProject();
+    const index = activeProject.todos.findIndex(todo => todo.id === taskId);
 
-    const taskIndex = activeProject.todos.findIndex(todo => todo.id === taskId);
-    activeProject.todos.splice(taskIndex, 1);
+    if (index !== -1) {
+        activeProject.todos.splice(index, 1);
+        saveState();
+    }
 }
