@@ -98,6 +98,12 @@ cancelBtn.addEventListener("click", (e) => {
     dialog.close();
 })
 
+window.addEventListener("keydown", (e) => {
+    if(e.key === "Escape") {
+     document.body.classList.remove("filter");
+    }
+})
+
 document.addEventListener("DOMContentLoaded", () => {
     const savedData = getStorageData();
 

@@ -55,7 +55,7 @@ function createTaskCard(todo) {
 
     editBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-
+        document.body.classList.add("filter");
 
         setEditingTodoId(todo.id);
 
