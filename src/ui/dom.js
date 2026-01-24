@@ -1,5 +1,5 @@
 import { dialog, form, setEditingTodoId } from "..";
-import { getActiveProject, projectList, setActiveProject } from "../project/manageProject";
+import { getActiveProject, projectList, removeProject, setActiveProject } from "../project/manageProject";
 import { removeTaskFromProject } from "../todos/manageTaskList";
 
 
@@ -89,28 +89,52 @@ function populateTasks() {
     const currentProject = getActiveProject();
     if (!currentProject) return;
 
+    if(currentProject.todos.length === 0) {
+            const emptyTaskMessage = document.createElement("div");
+            emptyTaskMessage.classList.add("message");
+            emptyTaskMessage.textContent = "No tasks yet. Create one by click on the ADD NEW TASK button";
+            taskContainer.appendChild(emptyTaskMessage);
+        }
+
     currentProject.todos.forEach(todo => {
         taskContainer.appendChild(createTaskCard(todo));
     });
-
-
 }
 
 function createProjectCard(project) {
     const projectCard = document.createElement("div");
     projectCard.classList.add("project-name-card");
-    projectCard.textContent = project.title;
     projectCard.dataset.id = project.id;
+
+    const title = document.createElement("span");
+    title.textContent = project.title;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "✖";
+    deleteBtn.classList.add("delete-project-btn");
+
+    projectCard.append(title, deleteBtn);
 
     projectCard.addEventListener("click", () => {
         setActiveProject(project.id);
-        populateProjectCard(); // 👈 re-render project list
+        populateProjectCard();
         populateTasks();
+    });
+
+    deleteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+
+        const confirmed = confirm(
+            `Delete project "${project.title}"?`
+        );
+        if (!confirmed) return;
+
+        removeProject(project.id);
+        loadContent();
     });
 
     return projectCard;
 }
-
 
 function populateProjectCard() {
     projectContainer.innerHTML = "";

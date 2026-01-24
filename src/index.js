@@ -1,8 +1,10 @@
 import "./styles.css";
 
-import { createNewProject, projectList, setActiveProject } from "./project/manageProject";
-import { addTaskToProject, editTaskOnProject, removeTaskFromProject } from "./todos/manageTaskList";
-import { initApp, loadContent } from "./ui/dom";
+import { createNewProject, getActiveProject, projectList, setActiveProject } from "./project/manageProject";
+import { addTaskToProject, editTaskOnProject } from "./todos/manageTaskList";
+import { loadContent } from "./ui/dom";
+import { Project } from "./project/project";
+import { getStorageData } from "./localstorage";
 
 
 const dialog = document.querySelector(".dialog");
@@ -79,26 +81,40 @@ addProjectBtn.addEventListener("click", () => {
 
 
 addTaskBtn.addEventListener("click", () => {
+    form.reset();
     dialog.showModal();
+    document.body.classList.add("filter");
 })
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
     HandleAddTaskForm();
+    document.body.classList.remove("filter");
 });
 
 cancelBtn.addEventListener("click", (e) => {
     e.preventDefault();
+    document.body.classList.remove("filter");
     dialog.close();
 })
 
 document.addEventListener("DOMContentLoaded", () => {
-    createNewProject("Default");
+    const savedData = getStorageData();
 
-    addTaskToProject("Gym", "Go to gym tomorrow","2026-01-24", "Medium");
-    addTaskToProject("Meeting", "Have a meeting Post Lunch", "2026-01-24", "High");
+    if (savedData) {
+        const restoredProjects = savedData.projectList.map(project =>
+            Project.fromStorage(project)
+        );
+
+        projectList.push(...restoredProjects);
+        setActiveProject(savedData.activeProjectId);
+    } else {
+        createNewProject("Default");
+    }
 
     loadContent();
+
 });
+
 
 export { form, dialog };
