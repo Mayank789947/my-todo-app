@@ -71,7 +71,7 @@ addProjectBtn.addEventListener("click", () => {
     }
 
     if (projectTitle.trim() === "") {
-        alert("Write project title first");
+        alert("Please enter project title first");
         return;
     }
 
@@ -102,6 +102,11 @@ window.addEventListener("keydown", (e) => {
     if(e.key === "Escape") {
      document.body.classList.remove("filter");
     }
+})
+
+const dueDateInput = document.querySelector("#due-date");
+dueDateInput.addEventListener("click", (e) => {
+   e.target.showPicker();
 })
 
 document.addEventListener("DOMContentLoaded", () => {
