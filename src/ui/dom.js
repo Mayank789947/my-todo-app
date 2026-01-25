@@ -6,6 +6,9 @@ import { removeTaskFromProject } from "../todos/manageTaskList";
 const projectContainer = document.querySelector(".projectList");
 const taskContainer = document.querySelector(".todos");
 
+const rightBtnContainer = document.querySelector(".right-btn-row");
+const currentProjectTitle = document.createElement("h2");
+
 
 function createTaskCard(todo) {
     const todoCard = document.createElement("div");
@@ -29,7 +32,19 @@ function createTaskCard(todo) {
 
     const todoPriority = document.createElement("p");
     todoPriority.textContent = `Priority: ${todo.priority}`;
-    todoPriority.classList.add("priority-info");
+    if(todo.priority === "high") {
+        todoPriority.classList.add("priority-info-high", "priority-info");
+        cardTopDetails.classList.add("priority-info-high-border");
+        moreInfo.classList.add("priority-info-high-border", "more-info-high-top-border");
+    } else if(todo.priority === "medium") {
+        todoPriority.classList.add("priority-info-medium", "priority-info");
+        cardTopDetails.classList.add("priority-info-medium-border");
+        moreInfo.classList.add("priority-info-medium-border", "more-info-medium-top-border");
+    } else {
+        todoPriority.classList.add("priority-info");
+        cardTopDetails.classList.add("priority-info-low-border");
+        moreInfo.classList.add("priority-info-low-border", "more-info-low-top-border");
+    }
 
     const todoButtons = document.createElement("div");
     todoButtons.classList.add("todo-buttons");
@@ -108,6 +123,10 @@ function createProjectCard(project) {
 
     const activeProject = getActiveProject();
 
+    currentProjectTitle.textContent = `${activeProject.title}`;
+    currentProjectTitle.classList.add("current-project-title");
+    rightBtnContainer.prepend(currentProjectTitle);
+
     if (activeProject && activeProject.id === project.id) {
         projectCard.classList.add("active");
     }
@@ -154,3 +173,4 @@ export function loadContent() {
     populateProjectCard();
     populateTasks();
 }
+
