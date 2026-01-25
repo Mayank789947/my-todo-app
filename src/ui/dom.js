@@ -46,6 +46,9 @@ function createTaskCard(todo) {
         moreInfo.classList.add("priority-info-low-border", "more-info-low-top-border");
     }
 
+    const dueDateText = document.createElement("span");
+    dueDateText.textContent = todo.dueDate;
+
     const todoButtons = document.createElement("div");
     todoButtons.classList.add("todo-buttons");
 
@@ -58,7 +61,7 @@ function createTaskCard(todo) {
     deleteBtn.classList.add("btn", "delete-btn");
 
     todoInfo.append(todoTitle);
-    todoButtons.append(editBtn, deleteBtn);
+    todoButtons.append(dueDateText, editBtn, deleteBtn);
     cardTopDetails.append(todoInfo, todoButtons);
     moreInfo.append(descriptionText, todoPriority);
     todoCard.append(cardTopDetails, moreInfo);
